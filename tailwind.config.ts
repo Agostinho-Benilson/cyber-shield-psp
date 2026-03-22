@@ -66,6 +66,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        cyan: "hsl(var(--cyan))",
+        electric: "hsl(var(--electric))",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -81,11 +87,28 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        floating: {
+          "0%, 100%": { transform: "translateY(-5px)" },
+          "50%": { transform: "translateY(5px)" }
+        },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "25%": { transform: "translateX(-5px)" },
+          "75%": { transform: "translateX(5px)" }
+        },
+        pop: {
+          "0%": { transform: "scale(0.95)", opacity: "0" },
+          "40%": { transform: "scale(1.02)", opacity: "1" },
+          "100%": { transform: "scale(1)", opacity: "1" }
+        }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-      },
+        "floating": "floating 4s ease-in-out infinite",
+        "shake": "shake 0.4s ease-in-out",
+        "pop": "pop 0.3s ease-out forwards"
+      }
     },
   },
   plugins: [require("tailwindcss-animate")],

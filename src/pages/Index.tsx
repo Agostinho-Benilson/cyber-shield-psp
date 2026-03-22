@@ -63,7 +63,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="grain min-h-screen bg-background" ref={sectionsRef}>
+    <div className="grain min-h-screen bg-background page-transition" ref={sectionsRef}>
       <Navbar />
 
       {/* ─── HERO ─── */}
@@ -75,14 +75,13 @@ const Index = () => {
               PSP · Escudo Digital
             </p>
 
-            <h1 className="font-display text-hero leading-[0.95]">
-              <span className="block">SE ESTÁS</span>
-              <span className="block">A PASSAR</span>
-              <span className="block">POR ISTO —</span>
+            <h1 className="font-display text-hero leading-[0.95] animate-in fade-in slide-in-from-bottom-8 duration-700">
+              <span className="block">ESTÃO A </span>
+              <span className="block">TROÇAR DE ONLINE??</span>
             </h1>
 
-            <p className="max-w-md font-body text-xl text-muted-foreground leading-relaxed">
-              Não estás sozinho. A PSP está aqui para te ajudar a combater o cyberbullying.
+            <p className="max-w-md font-body text-xl text-muted-foreground leading-relaxed opacity-0 animate-[fade-in_0.5s_ease-out_forwards] [animation-delay:200ms]">
+              Isto acontece a mais pessoas do que pensas
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -90,7 +89,7 @@ const Index = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-md bg-primary px-7 py-3.5 font-body text-sm font-semibold text-primary-foreground glow-cobalt transition-all hover:scale-[1.02]"
+                className="group inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-primary to-cyan px-7 py-3.5 font-body text-sm font-semibold text-primary-foreground transition-all duration-200 hover:scale-105 active:scale-95 hover:brightness-110 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] opacity-0 animate-[pop_0.3s_ease-out_forwards] [animation-delay:300ms]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Preciso de Ajuda
@@ -99,7 +98,7 @@ const Index = () => {
                 href="#paths"
                 className="inline-flex items-center gap-2 rounded-md border border-border px-7 py-3.5 font-body text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
               >
-                Saber mais
+                O que posso fazer?
               </a>
             </div>
           </div>
@@ -208,7 +207,7 @@ const Index = () => {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-body text-sm font-semibold text-primary-foreground glow-cobalt transition-all hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-primary to-cyan px-8 py-4 font-body text-sm font-semibold text-primary-foreground transition-all duration-200 hover:scale-105 active:scale-95 hover:brightness-110 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)]"
           >
             <MessageCircle className="h-4 w-4" />
             Falar com a PSP agora

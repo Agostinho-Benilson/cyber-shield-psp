@@ -6,19 +6,20 @@
 
 @layer base {
   :root {
-    --background: 220 40% 6%;
+    --background: 231 63% 9%; /* Darker blue base #0A0F2C */
     --foreground: 220 40% 96%;
 
-    --card: 220 30% 9%;
+    --card: 231 50% 12%;
     --card-foreground: 220 40% 96%;
 
-    --popover: 220 30% 9%;
+    --popover: 231 50% 12%;
     --popover-foreground: 220 40% 96%;
 
-    --primary: 0 0% 100%;
-    --primary-foreground: 220 40% 6%;
+    /* Azul Principal: #2E4FFF */
+    --primary: 224 100% 59%;
+    --primary-foreground: 0 0% 100%;
 
-    --primary-glow: 0 0% 100%;
+    --primary-glow: 224 100% 59%;
 
     --secondary: 220 20% 14%;
     --secondary-foreground: 220 40% 96%;
@@ -26,57 +27,67 @@
     --muted: 220 20% 14%;
     --muted-foreground: 220 15% 55%;
 
-    --accent: 220 20% 14%;
-    --accent-foreground: 220 40% 96%;
+    --accent: 250 100% 69%; /* Vibrant Purple #7B61FF */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 60% 35%;
+    --destructive: 358 100% 68%; /* Soft Red #FF5A5F */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 0 0% 100%;
+    --success: 122 39% 49%; /* Soft Green #4CAF50 */
+    --success-foreground: 0 0% 100%;
+
+    --cyan: 190 100% 50%; /* Cyan #00D4FF */
+    --electric: 217 100% 60%; /* Electric Blue #3A86FF */
+
+    --border: 230 40% 18%;
+    --input: 230 40% 18%;
+    --ring: 224 100% 59%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 220 30% 7%;
+    --sidebar-background: 231 50% 10%;
     --sidebar-foreground: 220 40% 96%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 220 40% 6%;
-    --sidebar-accent: 220 20% 12%;
-    --sidebar-accent-foreground: 220 40% 96%;
-    --sidebar-border: 220 15% 15%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-primary: 224 100% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 100% 69%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 40% 18%;
+    --sidebar-ring: 224 100% 59%;
   }
 
   .dark {
-    --background: 220 40% 6%;
+    --background: 231 63% 9%;
     --foreground: 220 40% 96%;
-    --card: 220 30% 9%;
+    --card: 231 50% 12%;
     --card-foreground: 220 40% 96%;
-    --popover: 220 30% 9%;
+    --popover: 231 50% 12%;
     --popover-foreground: 220 40% 96%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 220 40% 6%;
-    --primary-glow: 0 0% 100%;
+    --primary: 224 100% 59%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 224 100% 59%;
     --secondary: 220 20% 14%;
     --secondary-foreground: 220 40% 96%;
     --muted: 220 20% 14%;
     --muted-foreground: 220 15% 55%;
-    --accent: 220 20% 14%;
-    --accent-foreground: 220 40% 96%;
-    --destructive: 0 60% 35%;
+    --accent: 250 100% 69%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 358 100% 68%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 0 0% 100%;
-    --sidebar-background: 220 30% 7%;
+    --success: 122 39% 49%;
+    --success-foreground: 0 0% 100%;
+    --cyan: 190 100% 50%;
+    --electric: 217 100% 60%;
+    --border: 230 40% 18%;
+    --input: 230 40% 18%;
+    --ring: 224 100% 59%;
+    --sidebar-background: 231 50% 10%;
     --sidebar-foreground: 220 40% 96%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 220 40% 6%;
-    --sidebar-accent: 220 20% 12%;
-    --sidebar-accent-foreground: 220 40% 96%;
-    --sidebar-border: 220 15% 15%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-primary: 224 100% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 100% 69%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 40% 18%;
+    --sidebar-ring: 224 100% 59%;
   }
 }
 
@@ -142,8 +153,8 @@
 /* Fade-in on scroll */
 .fade-section {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
 .fade-section.visible {
@@ -157,4 +168,13 @@
   backdrop-filter: blur(16px) saturate(1.5);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   border-bottom: 1px solid hsl(220 15% 15% / 0.5);
+}
+
+@keyframes fadeBlur {
+  0% { opacity: 0; filter: blur(8px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+.page-transition {
+  animation: fadeBlur 0.4s ease-out forwards;
 }

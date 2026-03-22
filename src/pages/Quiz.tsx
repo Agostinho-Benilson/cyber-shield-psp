@@ -101,7 +101,7 @@ const Quiz = () => {
   };
 
   return (
-    <div className="grain min-h-screen bg-background">
+    <div className="grain min-h-screen bg-background page-transition">
       <Navbar />
 
       <main className="container pt-32 pb-24">
@@ -123,14 +123,14 @@ const Quiz = () => {
                   <button
                     key={theme.id}
                     onClick={() => setSelectedTheme(theme)}
-                    className="group flex flex-col items-start p-8 rounded-md border border-border bg-card transition-all hover:border-primary/50 hover:-translate-y-1 text-left"
+                    className="group flex flex-col items-start p-8 rounded-md border border-border bg-card transition-all duration-300 hover:border-accent/50 hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(123,97,255,0.3)] text-left"
                   >
-                    <div className="h-12 w-12 rounded-md bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <div className="h-12 w-12 rounded-md bg-accent/10 text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300 group-hover:scale-110">
                       <theme.icon className="h-6 w-6" />
                     </div>
-                    <h3 className="font-display text-2xl mb-2 tracking-wide">{theme.title}</h3>
+                    <h3 className="font-display text-2xl mb-2 tracking-wide group-hover:text-accent transition-colors">{theme.title}</h3>
                     <p className="font-body text-sm text-muted-foreground mb-6">{theme.description}</p>
-                    <span className="mt-auto font-body text-xs font-semibold uppercase tracking-widest text-primary">Começar Quiz</span>
+                    <span className="mt-auto font-body text-xs font-semibold uppercase tracking-widest text-accent group-hover:brightness-125 transition-all">Começar Quiz</span>
                   </button>
                 ))}
               </div>
@@ -190,15 +190,15 @@ const Quiz = () => {
 
                   <div className="grid gap-4">
                     {selectedTheme.questions[currentQuestion].options.map((option, index) => {
-                      let buttonClass = "flex items-center justify-between rounded-md border border-border bg-card p-6 text-left transition-all hover:border-primary/50";
+                      let buttonClass = "flex items-center justify-between rounded-md border border-border bg-card p-6 text-left transition-all duration-200 hover:border-accent/50 hover:scale-[1.02] active:scale-95";
                       
                       if (isAnswered) {
                         if (option.isCorrect) {
-                          buttonClass = "flex items-center justify-between rounded-md border-2 border-green-500 bg-green-500/10 p-6 text-left transition-all";
+                          buttonClass = "flex items-center justify-between rounded-md border-2 border-success bg-success/15 p-6 text-left transition-all duration-300 shadow-[0_0_15px_rgba(76,175,80,0.3)] scale-[1.02]";
                         } else if (selectedOption === index) {
-                          buttonClass = "flex items-center justify-between rounded-md border-2 border-red-500 bg-red-500/10 p-6 text-left transition-all";
+                          buttonClass = "flex items-center justify-between rounded-md border-2 border-destructive bg-destructive/15 p-6 text-left transition-all duration-300 animate-shake";
                         } else {
-                          buttonClass = "flex items-center justify-between rounded-md border border-border bg-card p-6 text-left opacity-50";
+                          buttonClass = "flex items-center justify-between rounded-md border border-border bg-card p-6 text-left opacity-40 grayscale";
                         }
                       }
 
@@ -210,8 +210,8 @@ const Quiz = () => {
                           className={buttonClass}
                         >
                           <span className="font-body text-base">{option.text}</span>
-                          {isAnswered && option.isCorrect && <CheckCircle2 className="h-5 w-5 text-green-500" />}
-                          {isAnswered && !option.isCorrect && selectedOption === index && <XCircle className="h-5 w-5 text-red-500" />}
+                          {isAnswered && option.isCorrect && <CheckCircle2 className="h-5 w-5 text-success animate-in zoom-in spin-in-12 duration-500" />}
+                          {isAnswered && !option.isCorrect && selectedOption === index && <XCircle className="h-5 w-5 text-destructive animate-in zoom-in duration-300" />}
                         </button>
                       );
                     })}
@@ -227,7 +227,7 @@ const Quiz = () => {
                       </div>
                       <button
                         onClick={handleNextQuestion}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary px-8 py-4 font-body text-sm font-semibold text-primary-foreground transition-all hover:scale-[1.02]"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-primary to-cyan px-8 py-4 font-body text-sm font-semibold text-primary-foreground transition-all duration-200 hover:scale-[1.02] active:scale-95 hover:brightness-110 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)]"
                       >
                         {currentQuestion + 1 === selectedTheme.questions.length ? "Ver resultado final" : "Próxima pergunta"}
                       </button>

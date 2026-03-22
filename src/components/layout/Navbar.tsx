@@ -5,7 +5,7 @@ import LoginModal from "./LoginModal";
 
 const navLinks = [
   { label: "Como te Proteger", href: "/proteccao" },
-  { label: "Quizzes", href: "/quiz" },
+  { label: "Consegues identificar cyberbullying?", href: "/quiz" },
   { label: "Comunidade", href: "/comunidade" },
   { label: "Ajuda", href: "/ajuda" },
 ];
@@ -28,13 +28,13 @@ const Navbar = () => {
         }`}
       >
         <div className="container flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded border border-primary/40">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="hsl(var(--primary))" strokeWidth="2">
+          <Link to="/" className="group flex items-center gap-2.5 animate-in fade-in slide-in-from-top-4 duration-700">
+            <div className="flex h-7 w-7 items-center justify-center rounded border border-primary/40 transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_10px_rgba(var(--primary),0.3)] bg-background">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="hsl(var(--primary))" strokeWidth="2">
                 <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
               </svg>
             </div>
-            <span className="font-display text-[22px] tracking-wide text-foreground">
+            <span className="font-display text-[22px] tracking-wide text-foreground transition-colors duration-300 group-hover:text-primary">
               ESCUDO DIGITAL
             </span>
           </Link>
